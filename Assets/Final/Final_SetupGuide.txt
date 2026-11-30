@@ -1,0 +1,22 @@
+기말 작업본 초기 설정 (2026-11-26)
+
+시작 씬: Assets/Final/Final_Landscape.unity
+캐릭터 검토 씬: Assets/Final/Final_CharacterReview.unity
+치이카와 검토 씬: Assets/Final/Final_ChiikawaReview.unity
+
+현재 저장된 Mid를 기준으로 복제했으며 새 외형, 동작, 연출은 추가하지 않았습니다.
+Mid의 모든 파일은 원본 그대로 보존합니다.
+Final의 Prefab, 메시, 재질, 텍스처, 스크립트, 셰이더는 별도 GUID를 사용합니다.
+스크립트는 FinalProject namespace 및 Final 접두사로 분리했습니다.
+Final 메뉴는 Final 전용 에셋 경로를 사용합니다. 생성/외형 수정 메뉴를 실행하면
+Final 캐릭터도 변경될 수 있으므로 승인된 외형을 보존할 때는 실행하지 않습니다.
+기존 Mid와 단축키 충돌을 피하기 위해 복제된 눈/하치와레 생성 메뉴의 단축키만 제거했습니다.
+
+외부 Pavilion 모델/Prefab/재질/텍스처는 Assets/ThirdParty의 원본 참조를 유지합니다.
+URP 패키지 셰이더와 컴포넌트도 공용입니다. 외부 원본을 바꿔야 할 경우에는
+Final 전용 복사본을 먼저 만든 뒤 연결해야 합니다.
+
+확인 결과: Mid 파일 해시 유지, Mid/Final 카메라 렌더 동일,
+Final의 Mid 에셋 의존성 0개, Missing Script 0개, 캐릭터 메시/재질 Final 내부 참조.
+Unity에서 Final 씬 로딩과 Play 진입/종료를 확인했습니다.
+중간 결과 백업 및 검증 자료는 Unity 프로젝트 밖 2026_CG/Backups에 보관합니다.

@@ -1,5 +1,15 @@
 # 컴퓨터그래픽스 과제
 
+## 기말 프로젝트 — 돌을 내려놓아도 괜찮아
+
+- 실행 씬: [Final_Landscape](Assets/Final/Final_Landscape.unity). Unity 6000.3.23f1에서 열고 Play한다.
+- 돌 밀기와 실패 후 반응, 하치와레의 양손 인사, 베지어 경로를 따라 정자로 이동하고 함께 앉는 장면을 구성했다.
+- 반복문 돌·꽃 메시와 직접 합성한 행렬 변환을 유지하고, UV·면별 정점을 갖는 차 보관통, ProBuilder 액자, bilinear patch 찻잔을 추가했다.
+- 두 캐릭터에 서로 다른 조명 계산을 적용하고, 곡선 카메라·물웅덩이 데칼·구운 환경 반사·따뜻한 화면 색 보정을 사용한다.
+- 이름표는 기본적으로 표시되며 Play 중 **L** 키로 전환한다. 녹화용 임시 스크립트와 제출 영상·문서는 저장소에 포함하지 않는다.
+- [구현 안내](Assets/Final/Final_RequirementsGuide.txt), [수업 출처와 AI 활용](Assets/Final/Final_SourcesAndAI.txt), [외부 에셋 출처](Assets/ThirdParty/Final_AssetSources.txt).
+- Final의 메시·재질·Prefab·설정은 `Assets/Final`에서 관리한다. Mid는 기말 작업 전 상태를 보존하는 별도 폴더이다.
+
 ## S02 - 기본 도형으로 탁자 만들기
 
 - 과제 씬: [S02_HW](Assets/S02/S02_HW.unity)
