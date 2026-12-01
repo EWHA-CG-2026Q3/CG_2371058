@@ -30,3 +30,5 @@ OpenAI Codex와 대화하며 기획을 구체화하고, Unity C# 메시 생성·
 AI는 Unity 씬 적용, 컴파일 오류 확인, 재생 화면 검증, 문서 초안과 캡처/녹화 작업에도 사용했다.
 캐릭터의 비율, 표정, 색상, 소품과 장면 배치는 사용자가 참고 이미지와 피드백을 제시하며 반복 조정했다.
 보고서의 기술 설명은 저장된 코드와 실제 실행 결과를 근거로 작성했다. AI 도움을 받지 않은 독자 구현이라고 주장하지 않는다.
+
+S26 ProBuilder: 지정 사물인 주전자를 추가했다. 기본 도형에 Extrude, Bevel, edge ring Connect(Insert Edge Loop), MergeVertices(Collapse)를 적용하고 스무딩 그룹을 나눴다. 편집 API를 코드로 실행했으며 수동 마우스 제작이라고 주장하지 않는다. 상세 자료 링크와 부위별 사용 연산은 Final_TeapotGuide.txt 참고.

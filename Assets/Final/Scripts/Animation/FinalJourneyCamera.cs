@@ -6,6 +6,8 @@ namespace FinalProject.Animation
     {
         public FinalReturnJourney journey;
         public Transform chiikawa;
+        public const float TableMoveDuration = 3f, TableHoldDuration = 2f;
+        public float ShotEndTime => journey ? journey.EndTime + TableMoveDuration + TableHoldDuration : 0f;
         public Vector3[] controlPoints = DefaultPath();
         [ContextMenu("Reset camera path")] public void ResetPath(){controlPoints=DefaultPath();}
         static Vector3[] DefaultPath()=>new[]{
@@ -31,9 +33,13 @@ namespace FinalProject.Animation
             float settle=Mathf.SmoothStep(0,1,Mathf.InverseLerp(arrival,journey.EndTime,time));
             p=Vector3.Lerp(p,new Vector3(5.2f,2.8f,-4.3f),settle);
             Vector3 aim=Vector3.Lerp(chiikawa.position+Vector3.up*.80f,new Vector3(5.48f,1.55f,.30f),settle);
+            // 착석이 끝난 뒤에만 식탁 소품으로 접근한다. 마지막 구도는 최소 2초, 이후에도 유지한다.
+            float close=Mathf.SmoothStep(0,1,Mathf.Clamp01((time-journey.EndTime)/TableMoveDuration));
+            p=Vector3.Lerp(p,new Vector3(5.35f,2.05f,-1.65f),close);
+            aim=Vector3.Lerp(aim,new Vector3(5.52f,1.30f,.22f),close);
             float blend=Mathf.SmoothStep(0,1,(time-12.5f)/5f);
             transform.SetPositionAndRotation(p,Quaternion.Slerp(restRotation,Quaternion.LookRotation(aim-p),blend));
-            cam.fieldOfView=Mathf.Lerp(restFov,42f,blend);
+            cam.fieldOfView=Mathf.Lerp(Mathf.Lerp(restFov,42f,blend),48f,close);
         }
     }
 }

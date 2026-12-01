@@ -58,9 +58,9 @@ public class FinalLabel : MonoBehaviour
     static GUIStyle MakeStyle(GUIStyle baseStyle)
     {
         GUIStyle style = new GUIStyle(baseStyle);
-        style.fontSize = 18;
+        style.fontSize = 36;
         style.fontStyle = FontStyle.Bold;
-        style.normal.textColor = Color.yellow;
+        style.normal.textColor = Color.black;
         style.alignment = TextAnchor.MiddleCenter;
         return style;
     }

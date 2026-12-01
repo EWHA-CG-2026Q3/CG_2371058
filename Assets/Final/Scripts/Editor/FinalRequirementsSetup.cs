@@ -104,7 +104,10 @@ namespace FinalProject.EditorTools
    Label("Chiikawa","[기말] 조명 1: Blinn–Phong + 림",new Vector3(0,1.40f,0));
    Label("Hachiware","[기말] 조명 2: Blinn–Phong",new Vector3(0,1.40f,0));
    Label("TeaTin_UVSplit","[기말] 코드 메시: UV·정점 분할 차 보관통",new Vector3(1.5f,1.1f,0));
-   Label("Picture_TwoFriendsAndFlower","[기말] ProBuilder 메시: 돌출 액자",new Vector3(0,.65f,0));
+   // S26 지정 사물 조건에 맞춘 주전자가 ProBuilder 평가 대상이다. 액자는 장식으로 유지한다.
+   var pictureLabel=Find("Picture_TwoFriendsAndFlower").GetComponent<FinalLabel>();if(pictureLabel)Object.DestroyImmediate(pictureLabel);
+   var teapot=Find("Final_NewProps").transform.Find("TeaPot_ProBuilder");
+   if(teapot)Label("TeaPot_ProBuilder","[기말] ProBuilder 메시: 네 도구로 만든 주전자",new Vector3(0,.45f,-.4f));
    Label("TeaCups_Pair","[기말] 곡면 메시: bilinear patch 찻잔",new Vector3(5.5f,1.00f,-.25f));
    Label("Small_Puddle_Decal","[심화] 데칼: 작은 물웅덩이",new Vector3(0,.24f,-.35f));
    Label("Puddle_BakedEnvironmentProbe","[심화] 반사: 꽃과 정자의 반사",new Vector3(0,.04f,-.65f),"Small_Puddle_Decal");
