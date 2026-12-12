@@ -35,9 +35,12 @@ Shader "Final/Character Soft Blinn Phong"
  // 직접 계산: Lambert 확산 + Blinn-Phong 반사. 기존 조명의 색/거리/그림자만 URP에서 받는다.
  half3 Shade(Light light,half3 n,half3 view,half3 albedo){
   half ndl=saturate(dot(n,light.direction));
+  // Half-Lambert wrap blends soft fill into the shadow-facing surface.
+  half wrapped=saturate(dot(n,light.direction)*0.5h+0.5h);
+  half softDiffuse=lerp(ndl,wrapped*wrapped,0.35h);
   half3 halfway=SafeNormalize(light.direction+view);
   half spec=pow(saturate(dot(n,halfway)),_Shininess)*_SpecularStrength*ndl;
-  return (albedo*ndl*_DiffuseStrength+spec*half3(1.0,0.93,0.82))*light.color*light.distanceAttenuation*light.shadowAttenuation;
+  return (albedo*softDiffuse*_DiffuseStrength+spec*half3(1.0,0.93,0.82))*light.color*light.distanceAttenuation*light.shadowAttenuation;
  }
  half4 frag(V v):SV_Target {
   half3 albedo=SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,v.uv).rgb*_BaseColor.rgb;

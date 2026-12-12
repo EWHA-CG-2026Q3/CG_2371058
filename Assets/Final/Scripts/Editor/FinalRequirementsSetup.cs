@@ -99,21 +99,21 @@ namespace FinalProject.EditorTools
   public static void Labels()
   {
    if(EditorApplication.isPlaying||SceneManager.GetActiveScene().path!=Root+"/Final_Landscape.unity")return;
-   Label("Final_Rock","[중간] 반복문 메시: 불규칙한 돌\n[중간] 변환: 돌의 이동과 회전",new Vector3(-.4f,1.5f,0));
-   Label("Flower_1","[중간] 추가 기하 모델링: 꽃",new Vector3(-.3f,.9f,0));
-   Label("Chiikawa","[기말] 조명 1: Blinn–Phong + 림",new Vector3(0,1.40f,0));
-   Label("Hachiware","[기말] 조명 2: Blinn–Phong",new Vector3(0,1.40f,0));
+   Label("Final_Rock","[중간] ① 반복문 메시: 불규칙한 돌\n[중간] ④ 변환: 돌의 이동과 회전",new Vector3(-.4f,1.5f,0));
+   Label("Flower_1","[중간] 추가 요소: 꽃",new Vector3(-.3f,.9f,0));
+   Label("Chiikawa","[기말] ⑤ 조명 1: Blinn–Phong + 림",new Vector3(0,1.40f,0));
+   Label("Hachiware","[기말] ⑤ 조명 2: Half-Lambert + Blinn–Phong",new Vector3(0,1.40f,0));
    Label("TeaTin_UVSplit","[기말] 코드 메시: UV·정점 분할 차 보관통",new Vector3(1.5f,1.1f,0));
    // S26 지정 사물 조건에 맞춘 주전자가 ProBuilder 평가 대상이다. 액자는 장식으로 유지한다.
    var pictureLabel=Find("Picture_TwoFriendsAndFlower").GetComponent<FinalLabel>();if(pictureLabel)Object.DestroyImmediate(pictureLabel);
    var teapot=Find("Final_NewProps").transform.Find("TeaPot_ProBuilder");
    if(teapot)Label("TeaPot_ProBuilder","[기말] ProBuilder 메시: 네 도구로 만든 주전자",new Vector3(0,.45f,-.4f));
-   Label("TeaCups_Pair","[기말] 곡면 메시: bilinear patch 찻잔",new Vector3(5.5f,1.00f,-.25f));
-   Label("Small_Puddle_Decal","[심화] 데칼: 작은 물웅덩이",new Vector3(0,.24f,-.35f));
-   Label("Puddle_BakedEnvironmentProbe","[심화] 반사: 꽃과 정자의 반사",new Vector3(0,.04f,-.65f),"Small_Puddle_Decal");
+   Label("TeaCups_Pair","[기말] ⑥ 곡면 메시: bilinear patch 찻잔",new Vector3(5.5f,1.00f,-.25f));
+   Label("Small_Puddle_Decal","[기말] 심화: 데칼 — 작은 물웅덩이",new Vector3(0,.24f,-.35f));
+   Label("Puddle_BakedEnvironmentProbe","[기말] 심화: 반사 — 꽃과 정자의 반사",new Vector3(0,.04f,-.65f),"Small_Puddle_Decal");
    var prior=Find("Final_NewProps").GetComponent<FinalLabel>();if(prior)Object.DestroyImmediate(prior);
-   Label("Final_OverviewCamera","[기말] 카메라 경로: 베지어 동행 카메라",new Vector3(.8f,3.4f,0),"Final_NewProps");
-   Label("Final_WarmColorGrading","[심화] 포스트프로세싱: 따뜻한 색 보정",new Vector3(.8f,3.15f,0),"Final_NewProps");
+   Label("Final_OverviewCamera","[기말] ⑥ 카메라 경로: 베지어 동행 카메라",new Vector3(.8f,3.4f,0),"Final_NewProps");
+   Label("Final_WarmColorGrading","[기말] 심화: 포스트프로세싱 — 따뜻한 색 보정",new Vector3(.8f,3.15f,0),"Final_NewProps");
    FinalLabel.SetVisible(true);EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());EditorSceneManager.SaveScene(SceneManager.GetActiveScene());
   }
  }

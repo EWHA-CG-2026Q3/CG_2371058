@@ -48,6 +48,9 @@ namespace FinalProject.EditorTools
                 v[i] = radial + Vector3.up*v[i].y;
             }
             body.positions = v;
+            var neck = body.faces.Where(f=>f.distinctIndexes.All(i=>body.positions[i].y>.2199f)).ToArray();
+            body.Extrude(neck,ExtrudeMethod.FaceNormal,.004f);
+            operations += "Extrude: body neck +.004; lid Extrude is the second operation.\n";
             BevelRing(body, 0, .004f);
             Smooth(body, 1);
             Save(body, pot.transform, cream);
@@ -111,6 +114,17 @@ namespace FinalProject.EditorTools
             handle.transform.localPosition=new Vector3(-.137f,.127f,0);
             handle.transform.localRotation=Quaternion.Euler(90,0,0);
 
+            // Merge all edited parts into one editable ProBuilder object and mesh.
+            var pieces=pot.GetComponentsInChildren<ProBuilderMesh>();
+            CombineMeshes.Combine(pieces,body);
+            var combined=Object.Instantiate(body.GetComponent<MeshFilter>().sharedMesh);
+            string combinedPath=Root+"/Meshes/NewProps/Final_Teapot_Combined.asset";
+            var stored=AssetDatabase.LoadAssetAtPath<Mesh>(combinedPath);
+            if(stored){EditorUtility.CopySerialized(combined,stored);Object.DestroyImmediate(combined);}else{AssetDatabase.CreateAsset(combined,combinedPath);stored=combined;}
+            body.GetComponent<MeshFilter>().sharedMesh=stored;
+            var bodyData=new SerializedObject(body);bodyData.FindProperty("m_Mesh").objectReferenceValue=stored;bodyData.ApplyModifiedPropertiesWithoutUndo();body.preserveMeshAssetOnDestroy=true;
+            foreach(var piece in pieces.Reverse())if(piece && piece!=body)Object.DestroyImmediate(piece.gameObject);
+            body.name="Teapot_SingleProBuilderMesh";
             var label=pot.AddComponent<FinalLabel>();
             var so=new SerializedObject(label);
             so.FindProperty("label").stringValue="[기말] ProBuilder 메시: 네 도구로 만든 주전자";
